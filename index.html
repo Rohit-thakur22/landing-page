@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Globalvantedge LLC — Your Future. Well Advised.</title>
+  <meta name="description" content="Globalvantedge LLC offers expert financial guidance to help you grow, protect, and achieve your long-term goals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%230d3b86' width='64' height='64' rx='12'/%3E%3Ccircle cx='30' cy='30' r='14' fill='none' stroke='%23e6c56a' stroke-width='2'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0e3f8f;
+      --navy-deep: #0b3274;
+      --ink: #16324f;
+      --muted: #5d6e82;
+      --paper: #f4f7fb;
+      --line: #e3eaf3;
+      --gold: #c6a15a;
+      --gold-deep: #9a7a32;
+      --white: #ffffff;
+      --sans: "Manrope", "Segoe UI", Helvetica, Arial, sans-serif;
+      --header: 76px;
+      --bar: 42px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+    .skip {
+      position: absolute; left: 12px; top: -48px; z-index: 80;
+      background: var(--gold); color: #1c1408; padding: 8px 12px; border-radius: 8px;
+    }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .kicker {
+      margin: 0 0 10px;
+      color: var(--gold-deep);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
+    .icon { width: 36px; height: 36px; display: block; }
+
+    .announce {
+      height: var(--bar);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 0 18px;
+      background: linear-gradient(90deg, #0b3274, #1a5cb5 70%, #1d6f9a);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      position: relative;
+      z-index: 40;
+    }
+    .announce a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .announce button {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      border: 0; background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+    }
+
+    .header {
+      position: sticky; top: 0; z-index: 30;
+      height: var(--header);
+      display: flex; align-items: center;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid rgba(14, 63, 143, 0.06);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex; align-items: center; gap: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex: none; }
+    .brand svg { width: 46px; height: 46px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-text strong {
+      font-size: 20px; font-weight: 700; color: var(--navy-deep); letter-spacing: -0.03em;
+    }
+    .brand-text span {
+      margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #7d8da3;
+    }
+    .nav { display: flex; align-items: center; gap: 26px; margin-left: auto; }
+    .nav a {
+      position: relative;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #3e5168; text-transform: uppercase;
+    }
+    .nav a::after {
+      content: "";
+      position: absolute; left: 0; right: 0; bottom: -8px; height: 2px;
+      background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+    }
+    .nav a:hover { color: var(--navy); }
+    .nav a:hover::after { transform: scaleX(1); }
+    .nav a[href="#consult"] { display: none; }
+    .menu-btn {
+      display: none; margin-left: auto;
+      width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer;
+    }
+    .menu-btn > span, .menu-btn > span::before, .menu-btn > span::after {
+      display: block; height: 2px; width: 20px; background: var(--navy); border-radius: 2px; position: relative;
+    }
+    .menu-btn > span::before, .menu-btn > span::after { content: ""; position: absolute; left: 0; }
+    .menu-btn span::before { top: -6px; }
+    .menu-btn span::after { top: 6px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 22px; border-radius: 999px;
+      font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px;
+      border: 1.5px solid transparent; cursor: pointer; transition: transform .16s ease, background .16s ease, color .16s ease;
+    }
+    .btn { transition: transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease, filter .18s ease; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(16, 42, 84, 0.16); }
+    .btn-gold { background: linear-gradient(180deg, #f3d78a, #c6a15a); color: #1c1408; border-color: transparent; }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-deep); }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.85); min-height: 52px; padding: 0 28px; }
+    .btn-outline:hover { background: #fff; color: var(--navy); }
+    .btn-line { background: #fff; color: var(--navy); border-color: var(--navy); }
+    .btn-line:hover { background: var(--navy); color: #fff; }
+
+    .hero {
+      background:
+        radial-gradient(900px 420px at 85% 0%, rgba(14, 63, 143, 0.08), transparent 60%),
+        #eef3f8;
+      padding: 28px 24px 12px;
+    }
+    .hero-panel {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      background: #fff;
+      border: 1px solid #e4ecf5;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(16, 42, 84, 0.08);
+      min-height: 620px;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 56px 52px 40px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      margin: 0 0 18px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      background: #f7f1e4;
+      color: #6d5424;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .eyebrow b {
+      background: #fff;
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(44px, 4.6vw, 68px);
+      font-weight: 700;
+      color: #12263f;
+      max-width: 11ch;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: #9a7430;
+    }
+    .hero .lede {
+      margin: 0 0 26px;
+      max-width: 440px;
+      font-size: 17.5px;
+      line-height: 1.55;
+      color: #526579;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      list-style: none;
+      margin: 26px 0 0;
+      padding: 0;
+      color: #3e5168;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .hero-points li { display: flex; align-items: center; gap: 8px; }
+    .hero-points li::before {
+      content: "";
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(198, 161, 90, 0.18);
+    }
+    .hero-photo {
+      position: relative;
+      min-height: 520px;
+      background: #d5e2f0;
+    }
+    .hero-photo { overflow: hidden; }
+    .hero-photo img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.6s ease;
+    }
+    .hero-photo:hover img { transform: scale(1.06); }
+    .hero-photo::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 62%, rgba(10, 28, 58, 0.45) 100%);
+      pointer-events: none;
+    }
+    .hero-float {
+      position: absolute;
+      left: 20px; right: 20px; bottom: 20px;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 10px 30px rgba(10, 28, 58, 0.16);
+    }
+    .hero-float strong { display: block; color: #12263f; font-size: 15px; letter-spacing: 0.01em; }
+    .hero-float span { display: block; margin-top: 2px; color: #5d6e82; font-size: 13px; font-weight: 500; }
+    .hero-float em {
+      font-style: normal;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .hero-stats {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+    .stat { padding: 18px 16px; text-align: center; }
+    .stat + .stat { box-shadow: inset 1px 0 0 var(--line); }
+    .stat strong { display: block; font-size: 26px; font-weight: 800; color: var(--navy); letter-spacing: -0.04em; }
+    .stat span { color: var(--muted); font-size: 13px; font-weight: 600; }
+
+    .partners {
+      background: #eef3f8;
+      padding: 8px 0 36px;
+    }
+    .partners .kicker { text-align: center; margin-bottom: 16px; }
+    .partner-viewport {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .partner-track {
+      display: flex;
+      width: max-content;
+      animation: partner-scroll 36s linear infinite;
+    }
+    .partner-set { display: flex; gap: 16px; padding-right: 16px; }
+    .partner-viewport:hover .partner-track,
+    .partner-viewport:focus-within .partner-track { animation-play-state: paused; }
+    .partner {
+      flex: none;
+      width: 210px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px 16px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      text-align: center;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .partner:hover {
+      transform: translateY(-4px);
+      border-color: #e0c98a;
+      box-shadow: 0 14px 28px rgba(16, 42, 84, 0.1);
+    }
+    .partner-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--navy-deep);
+      line-height: 1;
+    }
+    .partner-phone {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--gold-deep);
+    }
+    @keyframes partner-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .section { padding: 88px 0; }
+    .section h2 { margin: 0 0 14px; font-size: clamp(34px, 4vw, 48px); color: var(--ink); max-width: 16ch; }
+    .intro { margin: 0; max-width: 560px; color: var(--muted); font-size: 18px; }
+    .head { margin-bottom: 36px; }
+    .paper { background: var(--paper); }
+    .center { text-align: center; }
+    .center h2, .center .intro, .center .kicker { margin-left: auto; margin-right: auto; }
+    .center h2 { max-width: 18ch; }
+
+    .why-grid, .serve-grid, .insight-grid { display: grid; gap: 18px; }
+    .why-grid { grid-template-columns: repeat(4, 1fr); margin-top: 8px; }
+    .why-card, .serve-card, .insight, .service {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    }
+    .why-card, .service, .step, .insight, .stat, .hero-float, .serve-card {
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+    }
+    .why-card { padding: 26px 22px 24px; }
+    .why-card:hover, .step:hover, .insight:hover {
+      transform: translateY(-6px);
+      border-color: #e0c98a;
+      box-shadow: 0 16px 34px rgba(16, 42, 84, 0.1);
+    }
+    .why-card:hover .icon, .service:hover .icon { transform: translateY(-2px); }
+    .why-card .icon, .service .icon { transition: transform .22s ease; }
+    .service:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(240, 212, 138, 0.7);
+    }
+    .stat:hover { background: #fff; }
+    .stat:hover strong { color: #9a7430; }
+    .hero-photo:hover .hero-float { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(10, 28, 58, 0.22); }
+    .insight:hover a { color: #9a7430; }
+    .serve-card:hover span { transform: translateX(4px); }
+    .serve-card span { transition: transform .22s ease; }
+    .why-card .icon, .service .icon { color: var(--navy); margin-bottom: 16px; }
+    .why-card h3, .service h3, .serve-card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -0.02em; }
+    .why-card p, .service p, .serve-card p, .insight p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .connect { background: linear-gradient(180deg, #0e3f8f, #1457ad); color: #fff; }
+    .connect-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: center; }
+    .connect h2 { color: #fff; max-width: 14ch; }
+    .connect .kicker { color: #f0d48a; }
+    .connect .intro { color: rgba(255,255,255,.86); }
+    .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .service { padding: 22px 20px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); color: #fff; }
+    .service .icon { color: #f0d48a; }
+    .service h3 { color: #fff; }
+    .service p { color: rgba(255,255,255,.82); }
+
+    .serve-grid { grid-template-columns: repeat(4, 1fr); }
+    .serve-card { padding: 26px 22px 22px; display: flex; flex-direction: column; min-height: 230px; }
+    .serve-card:hover { border-color: #e0c98a; transform: translateY(-6px); box-shadow: 0 16px 34px rgba(16, 42, 84, 0.1); }
+    .serve-card span { margin-top: auto; padding-top: 18px; color: var(--navy); font-weight: 700; font-size: 14px; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { padding: 28px 24px; background: #fff; border-radius: 16px; border: 1px solid var(--line); }
+    .step em { display: block; font-style: normal; font-weight: 800; color: var(--gold-deep); letter-spacing: 0.08em; margin-bottom: 10px; }
+    .step h3 { margin: 0 0 8px; font-size: 24px; }
+    .step p { margin: 0; color: var(--muted); }
+
+    .insight-grid { grid-template-columns: repeat(3, 1fr); }
+    .insight { overflow: hidden; display: flex; flex-direction: column; min-height: 280px; }
+    .insight-top { height: 8px; background: var(--navy); }
+    .insight:nth-child(2) .insight-top { background: var(--gold); }
+    .insight:nth-child(3) .insight-top { background: #1a6d9c; }
+    .insight-body { padding: 22px 22px 20px; display: flex; flex-direction: column; flex: 1; }
+    .tag { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--navy); }
+    .insight h3 { margin: 10px 0 8px; font-size: 22px; }
+    .insight a { margin-top: auto; padding-top: 16px; color: var(--navy); font-weight: 700; }
+
+    .consult { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: start; }
+    .consult h2 { max-width: 12ch; }
+    .points { list-style: none; padding: 0; margin: 28px 0 0; }
+    .points li { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 14px; color: var(--muted); }
+    .points .icon { width: 28px; height: 28px; color: var(--navy); flex: none; }
+    .points strong { color: var(--ink); }
+    .form-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 20px;
+      padding: 28px 26px; box-shadow: 0 18px 40px rgba(16, 40, 80, 0.06);
+    }
+    .form-card h3 { margin: 0 0 6px; font-size: 28px; }
+    .hint { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    form, .fields { display: grid; gap: 12px; }
+    .fields { grid-template-columns: 1fr 1fr; }
+    label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: #3e5168; }
+    input, select, textarea {
+      width: 100%; background: #f8fafc; border: 1px solid #d5e0ec; border-radius: 10px; padding: 12px 14px;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--navy); outline: none; }
+    .full { grid-column: 1 / -1; }
+    .form-card .btn { width: 100%; margin-top: 4px; }
+    .fine { margin: 10px 0 0; color: #7d8da3; font-size: 12px; }
+    .success { text-align: center; padding: 36px 12px; }
+    .success h3 { font-size: 32px; margin: 0 0 8px; }
+    .success p { margin: 0 auto; max-width: 420px; color: var(--muted); }
+    [hidden] { display: none !important; }
+
+    .footer { background: #0c2748; color: #d5e0ec; padding: 56px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 28px; }
+    .footer .brand-text strong { color: #fff; }
+    .footer .brand-text span { color: #f0d48a; }
+    .footer p { margin: 14px 0 0; font-size: 14px; color: #b7c6d8; max-width: 320px; }
+    .footer h3 { margin: 8px 0 12px; color: #fff; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .footer a { display: block; margin: 0 0 8px; color: #d5e0ec; font-size: 14px; }
+    .footer a:hover { color: #fff; }
+    .legal {
+      margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12);
+      display: flex; justify-content: space-between; gap: 16px; color: #8ea3bb; font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        display: none; position: absolute; top: var(--header); left: 0; right: 0;
+        flex-direction: column; align-items: flex-start; gap: 0;
+        background: #fff; border-bottom: 1px solid var(--line); padding: 8px 0 16px;
+      }
+      .nav.is-open { display: flex; }
+      .nav a { padding: 14px 22px; width: 100%; }
+      .nav a[href="#consult"] { display: block; font-weight: 800; color: var(--navy); }
+      .header .btn-gold { display: none; }
+      .menu-btn { display: grid; place-items: center; }
+      .hero { padding: 16px 16px 8px; }
+      .hero-panel { grid-template-columns: 1fr; min-height: 0; border-radius: 22px; }
+      .hero-photo { grid-column: 1; grid-row: 1; height: 340px; min-height: 0; }
+      .hero-copy { grid-column: 1; grid-row: 2; padding: 28px 22px 24px; }
+      .hero-stats { grid-column: 1; grid-row: 3; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .why-grid, .serve-grid { grid-template-columns: 1fr 1fr; }
+      .stat + .stat { box-shadow: none; }
+      .hero-float em { display: none; }
+      .connect-grid, .steps, .insight-grid, .consult, .footer-grid { grid-template-columns: 1fr; }
+      .legal { flex-direction: column; }
+    }
+    @media (max-width: 640px) {
+      .announce { font-size: 13px; text-align: center; padding-right: 36px; }
+      .stats, .why-grid, .serve-grid, .service-grid, .fields { grid-template-columns: 1fr; }
+      .hero { padding: 12px 12px 4px; }
+      .hero h1 { font-size: 40px; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .hero-photo { height: 280px; }
+      .wrap { width: min(1160px, calc(100% - 32px)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .serve-card, .why-card, .service, .step, .insight, .stat, .hero-float, .hero-photo img, .nav a::after, .partner, .partner-track {
+        transition: none;
+      }
+      .partner-track { animation: none; }
+      .partner-viewport { overflow: visible; mask-image: none; }
+      .partner-track { width: min(1160px, calc(100% - 48px)); margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+      .partner-set[aria-hidden="true"] { display: none; }
+      .partner-set { flex-wrap: wrap; justify-content: center; padding-right: 0; }
+      .hero-photo:hover img, .why-card:hover, .step:hover, .insight:hover, .service:hover, .serve-card:hover, .btn:hover, .partner:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="announce" id="announce">
+    <span>18+ years serving HNI clients. <a href="#consult">Schedule a consultation</a></span>
+    <button type="button" aria-label="Dismiss announcement" data-dismiss>&times;</button>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="brand-text">
+          <strong>Globalvantedge</strong>
+          <span>WEALTH ADVISORY</span>
+        </span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#serve">Who we serve</a>
+        <a href="#approach">Approach</a>
+        <a href="#insights">Insights</a>
+        <a href="#consult">Schedule</a>
+      </nav>
+      <a class="btn btn-gold" href="#consult">Schedule a consultation</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu" data-menu>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold-stroke" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff1c2"/>
+        <stop offset="0.45" stop-color="#e6c56a"/>
+        <stop offset="1" stop-color="#b8892e"/>
+      </linearGradient>
+      <symbol id="logo-mark" viewBox="0 0 64 64">
+        <circle cx="28" cy="28" r="15" fill="none" stroke="url(#gold-stroke)" stroke-width="1.7"/>
+        <ellipse cx="28" cy="28" rx="6.5" ry="15" fill="none" stroke="#e6c56a" stroke-width="1.2"/>
+        <path d="M13.5 28h29" stroke="#e6c56a" stroke-width="1.2"/>
+        <path d="M16 22.5c3.6 1.6 7.6 2.4 12 2.4s8.4-.8 12-2.4M16 33.5c3.6-1.6 7.6-2.4 12-2.4s8.4.8 12 2.4" fill="none" stroke="#e6c56a" stroke-width="1.1"/>
+        <path d="M36 44 V36 M42 44 V31 M48 44 V25" stroke="#d4a84b" stroke-width="3.2"/>
+        <path d="M33 40 L52 16" stroke="#e6c56a" stroke-width="1.8" fill="none"/>
+        <path d="M44 16 h8 v8" fill="none" stroke="#e6c56a" stroke-width="1.8"/>
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 48 48">
+        <path d="M8 38h32M12 30l7-8 6 5 11-13M29 14h7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-piggy" viewBox="0 0 48 48">
+        <path d="M10 28c.6-7.2 6.4-12 13.6-12 2.2 0 4.2.4 6 1.3 1-2.2 3.2-3.5 5.8-3.4.2 2-.1 3.4-1.2 4.6 2.4 1.3 3.8 3.6 3.8 6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <ellipse cx="22.5" cy="29" rx="12.2" ry="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M15.5 36.2v3.4M26.8 36.2v3.4M32.2 23.6h3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="28" cy="27.4" r="1.15" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 48 48">
+        <path d="M24 7l14 5.5v11.2c0 8.2-5.8 13.6-14 16.3-8.2-2.7-14-8.1-14-16.3V12.5L24 7z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M17.5 24.5l4.2 4.2 8.8-9.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-coins" viewBox="0 0 48 48">
+        <ellipse cx="24" cy="14" rx="12" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 14v6.2c0 2.6 5.4 4.6 12 4.6s12-2 12-4.6V14M12 20.2V27c0 2.6 5.4 4.6 12 4.6s12-2 12-4.6v-6.8M12 27v6.2c0 2.6 5.4 4.6 12 4.6s12-2 12-4.6V27" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 48 48">
+        <rect x="13" y="21" width="22" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M18 21v-4.2a6 6 0 0 1 12 0V21" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </symbol>
+      <symbol id="i-bars" viewBox="0 0 48 48">
+        <path d="M8 38h32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M14 30h5v8h-5zM22 22h5v16h-5zM30 14h5v24h-5z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </symbol>
+      <symbol id="i-hands" viewBox="0 0 48 48">
+        <circle cx="18" cy="15" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="31" cy="16.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M9.5 35c1.2-6 4.4-9 8.5-9s7.2 3 8.4 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M27.5 34.5c.8-3.4 2.6-5.4 5.2-5.4 2.4 0 4.2 1.6 5.2 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow"><b>18+ years</b> Serving HNI clients</p>
+          <h1>Your future.<br><em>Well advised.</em></h1>
+          <p class="lede">Expert financial guidance to help you grow, protect and achieve your long-term goals.</p>
+          <div class="hero-actions">
+            <a class="btn btn-navy" href="#consult">Schedule a consultation</a>
+            <a class="btn btn-line" href="#services">View services</a>
+          </div>
+          <ul class="hero-points">
+            <li>Transparent guidance</li>
+            <li>Privacy conscious</li>
+            <li>Advice tailored to you</li>
+          </ul>
+        </div>
+        <div class="hero-photo">
+          <img src="assets/hero-advisor.jpg" alt="Advisor in a navy blazer, seated by a bright office window with a city skyline behind her" width="768" height="1024">
+          <div class="hero-float">
+            <div>
+              <strong>Plan · Invest · Prosper</strong>
+              <span>One written plan, reviewed with you.</span>
+            </div>
+            <em>One plan</em>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="Practice at a glance">
+          <div class="stat"><strong>18+</strong><span>Years of experience</span></div>
+          <div class="stat"><strong>HNI</strong><span>Clients at the center</span></div>
+          <div class="stat"><strong>4</strong><span>Planning disciplines</span></div>
+          <div class="stat"><strong>1</strong><span>Written plan</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="partners" aria-label="Custodian partners">
+      <p class="kicker">Partners</p>
+      <div class="partner-viewport">
+        <div class="partner-track">
+          <div class="partner-set">
+            <a class="partner" href="tel:+18004354000">
+              <span class="partner-name">Schwab</span>
+              <span class="partner-phone">(800) 435-4000</span>
+            </a>
+            <a class="partner" href="tel:+18003433548">
+              <span class="partner-name">Fidelity</span>
+              <span class="partner-phone">(800) 343-3548</span>
+            </a>
+            <a class="partner" href="tel:+18776627447">
+              <span class="partner-name">Vanguard</span>
+              <span class="partner-phone">(877) 662-7447</span>
+            </a>
+            <a class="partner" href="tel:+16507617789">
+              <span class="partner-name">Robinhood</span>
+              <span class="partner-phone">(650) 761-7789</span>
+            </a>
+            <a class="partner" href="tel:+18003872331">
+              <span class="partner-name">E*TRADE</span>
+              <span class="partner-phone">(800) 387-2331</span>
+            </a>
+            <a class="partner" href="tel:+14159252777">
+              <span class="partner-name">Global</span>
+              <span class="partner-phone">(415) 925-2777</span>
+            </a>
+          </div>
+          <div class="partner-set" aria-hidden="true">
+            <a class="partner" href="tel:+18004354000" tabindex="-1">
+              <span class="partner-name">Schwab</span>
+              <span class="partner-phone">(800) 435-4000</span>
+            </a>
+            <a class="partner" href="tel:+18003433548" tabindex="-1">
+              <span class="partner-name">Fidelity</span>
+              <span class="partner-phone">(800) 343-3548</span>
+            </a>
+            <a class="partner" href="tel:+18776627447" tabindex="-1">
+              <span class="partner-name">Vanguard</span>
+              <span class="partner-phone">(877) 662-7447</span>
+            </a>
+            <a class="partner" href="tel:+16507617789" tabindex="-1">
+              <span class="partner-name">Robinhood</span>
+              <span class="partner-phone">(650) 761-7789</span>
+            </a>
+            <a class="partner" href="tel:+18003872331" tabindex="-1">
+              <span class="partner-name">E*TRADE</span>
+              <span class="partner-phone">(800) 387-2331</span>
+            </a>
+            <a class="partner" href="tel:+14159252777" tabindex="-1">
+              <span class="partner-name">Global</span>
+              <span class="partner-phone">(415) 925-2777</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="head">
+          <p class="kicker">Why Globalvantedge</p>
+          <h2>A more confident financial future.</h2>
+          <p class="intro">Clear advice, held in confidence, built around the goals that are actually yours.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card">
+            <svg class="icon"><use href="#i-shield"/></svg>
+            <h3>Transparent guidance</h3>
+            <p>Clear advice, no surprises. You can read the recommendation and the reason for it.</p>
+          </article>
+          <article class="why-card">
+            <svg class="icon"><use href="#i-lock"/></svg>
+            <h3>Privacy conscious</h3>
+            <p>Your information, our priority. The conversation stays inside the relationship.</p>
+          </article>
+          <article class="why-card">
+            <svg class="icon"><use href="#i-bars"/></svg>
+            <h3>Long-term planning</h3>
+            <p>Focused on your goals. Changes happen when your life changes, not on a product calendar.</p>
+          </article>
+          <article class="why-card">
+            <svg class="icon"><use href="#i-hands"/></svg>
+            <h3>Personalized service</h3>
+            <p>Advice tailored to you. The household, the timeline, and the constraints come first.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section connect" id="services">
+      <div class="wrap connect-grid">
+        <div>
+          <p class="kicker">Services</p>
+          <h2>Where the plan comes together.</h2>
+          <p class="intro">Four disciplines, one relationship. The work is coordinated so a decision in one place does not undo another.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service">
+            <svg class="icon"><use href="#i-chart"/></svg>
+            <h3>Investment planning</h3>
+            <p>Allocation and account location built around the timeline you actually have.</p>
+          </article>
+          <article class="service">
+            <svg class="icon"><use href="#i-piggy"/></svg>
+            <h3>Retirement strategies</h3>
+            <p>Income design and withdrawal order that still hold when markets do not cooperate.</p>
+          </article>
+          <article class="service">
+            <svg class="icon"><use href="#i-shield"/></svg>
+            <h3>Risk management</h3>
+            <p>Concentration, sequence risk, and the protection that belongs around the plan.</p>
+          </article>
+          <article class="service">
+            <svg class="icon"><use href="#i-coins"/></svg>
+            <h3>Wealth management</h3>
+            <p>Investments, taxes, and the family decisions that only show their cost later.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="serve">
+      <div class="wrap">
+        <div class="head center">
+          <p class="kicker">Who we serve</p>
+          <h2>Guidance shaped to the household.</h2>
+          <p class="intro">The same standard of care, fitted to the life in front of us.</p>
+        </div>
+        <div class="serve-grid">
+          <a class="serve-card" href="#consult">
+            <h3>Families</h3>
+            <p>Goals across generations, written so everyone can see what the plan is for.</p>
+            <span>Start a conversation →</span>
+          </a>
+          <a class="serve-card" href="#consult">
+            <h3>Pre-retirees</h3>
+            <p>Income design before the paycheck stops, including the order money should come out.</p>
+            <span>Start a conversation →</span>
+          </a>
+          <a class="serve-card" href="#consult">
+            <h3>Business owners</h3>
+            <p>The company and the household in one picture, so neither is planned in isolation.</p>
+            <span>Start a conversation →</span>
+          </a>
+          <a class="serve-card" href="#consult">
+            <h3>HNI households</h3>
+            <p>Privacy, concentration, and the decisions that compound over a decade.</p>
+            <span>Start a conversation →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section paper" id="approach">
+      <div class="wrap">
+        <div class="head">
+          <p class="kicker">Our approach</p>
+          <h2>A written plan is the product.</h2>
+          <p class="intro">Eighteen years with high-net-worth clients taught us to slow the first meeting down.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><em>01</em><h3>Listen</h3><p>Goals, obligations, and the constraints you will not bend. We write them down before anyone talks about products.</p></article>
+          <article class="step"><em>02</em><h3>Design</h3><p>A plan you can read: allocation, income, risk, and which decisions are yours versus ours to watch.</p></article>
+          <article class="step"><em>03</em><h3>Stay with it</h3><p>Scheduled reviews and plain-language updates. Changes only when your life or the plan requires them.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="insights">
+      <div class="wrap">
+        <div class="head">
+          <p class="kicker">Perspectives</p>
+          <h2>Topics we bring to the first meeting.</h2>
+          <p class="intro">Starting points, not articles. Bring the one that matches the question you already have.</p>
+        </div>
+        <div class="insight-grid">
+          <article class="insight">
+            <div class="insight-top"></div>
+            <div class="insight-body">
+              <span class="tag">Retirement</span>
+              <h3>Income is a sequence, not a single number.</h3>
+              <p>Which account pays first changes what is left after a hard year in markets.</p>
+              <a href="#consult" data-focus="Retirement Strategies">Discuss this →</a>
+            </div>
+          </article>
+          <article class="insight">
+            <div class="insight-top"></div>
+            <div class="insight-body">
+              <span class="tag">Risk</span>
+              <h3>Concentration is a planning problem.</h3>
+              <p>A large position in one company, fund, or business needs a written exit, not a hope.</p>
+              <a href="#consult" data-focus="Risk Management">Discuss this →</a>
+            </div>
+          </article>
+          <article class="insight">
+            <div class="insight-top"></div>
+            <div class="insight-body">
+              <span class="tag">Planning</span>
+              <h3>The plan has to be readable.</h3>
+              <p>If you cannot explain it back, it is not finished. That is the standard we use.</p>
+              <a href="#consult" data-focus="Wealth Management">Discuss this →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section paper" id="consult">
+      <div class="wrap consult">
+        <div>
+          <p class="kicker">Schedule a consultation</p>
+          <h2>Tell us what you want the next decade to do.</h2>
+          <p class="intro">The first conversation is about whether we are the right firm, and whether a written plan is the right next step.</p>
+          <ul class="points">
+            <li><svg class="icon"><use href="#i-shield"/></svg><div><strong>Transparent guidance.</strong> Clear advice, no surprises.</div></li>
+            <li><svg class="icon"><use href="#i-lock"/></svg><div><strong>Privacy conscious.</strong> Your information, our priority.</div></li>
+            <li><svg class="icon"><use href="#i-hands"/></svg><div><strong>Personalized service.</strong> Advice tailored to you.</div></li>
+          </ul>
+        </div>
+        <div class="form-card">
+          <form id="consult-form">
+            <h3>Request a time</h3>
+            <p class="hint">This demonstration keeps your note in the browser. Nothing is sent to a server.</p>
+            <div class="fields">
+              <label>Full name
+                <input name="name" autocomplete="name" required placeholder="Your name">
+              </label>
+              <label>Email
+                <input name="email" type="email" autocomplete="email" required placeholder="you@email.com">
+              </label>
+              <label>Phone
+                <input name="phone" type="tel" autocomplete="tel" placeholder="Optional">
+              </label>
+              <label>Focus
+                <select name="focus" id="focus" required>
+                  <option value="">Select a starting point</option>
+                  <option>Investment Planning</option>
+                  <option>Retirement Strategies</option>
+                  <option>Risk Management</option>
+                  <option>Wealth Management</option>
+                </select>
+              </label>
+              <label class="full">What should we know
+                <textarea name="note" required placeholder="Timeline, what prompted the conversation, anything you want on the table first."></textarea>
+              </label>
+            </div>
+            <button class="btn btn-navy" type="submit">Schedule a consultation</button>
+            <p class="fine">This page is a design demonstration. It is not an offer to sell securities and it does not create an advisory relationship.</p>
+          </form>
+          <div class="success" id="consult-success" hidden>
+            <h3>Request noted.</h3>
+            <p>Thank you. In this demonstration the form stays on your device. A working site would follow up to set a time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span class="brand-text">
+            <strong>Globalvantedge</strong>
+            <span>PLAN · INVEST · PROSPER</span>
+          </span>
+        </a>
+        <p>Expert financial guidance to help you grow, protect, and achieve your long-term goals.</p>
+        <p>Demonstration page only. Not a solicitation, and not personalized investment, tax, or legal advice.</p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <a href="#services">Investment planning</a>
+        <a href="#services">Retirement strategies</a>
+        <a href="#services">Risk management</a>
+        <a href="#services">Wealth management</a>
+      </div>
+      <div>
+        <h3>Who we serve</h3>
+        <a href="#serve">Families</a>
+        <a href="#serve">Pre-retirees</a>
+        <a href="#serve">Business owners</a>
+        <a href="#serve">HNI households</a>
+      </div>
+      <div>
+        <h3>Firm</h3>
+        <a href="#approach">Our approach</a>
+        <a href="#insights">Perspectives</a>
+        <a href="#consult">Schedule a consultation</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+    <div class="wrap legal">
+      <span>© 2026 Globalvantedge LLC</span>
+      <span>Clear advice. Your information, our priority.</span>
+    </div>
+  </footer>
+
+  <style>
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    #main section, #why, #services, #serve, #approach, #insights, #consult { scroll-margin-top: 92px; }
+  </style>
+  <script>
+    const menu = document.querySelector("[data-menu]");
+    const nav = document.querySelector("#nav");
+    menu.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      menu.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        menu.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.querySelector("[data-dismiss]").addEventListener("click", () => {
+      document.querySelector("#announce").hidden = true;
+    });
+    document.querySelectorAll("[data-focus]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const select = document.querySelector("#focus");
+        select.value = link.dataset.focus;
+      });
+    });
+    const form = document.querySelector("#consult-form");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      form.hidden = true;
+      document.querySelector("#consult-success").hidden = false;
+    });
+  </script>
+</body>
+</html>
