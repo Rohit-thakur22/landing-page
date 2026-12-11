@@ -162,6 +162,28 @@
       justify-content: center;
       padding: 56px 52px 40px;
     }
+    .tollfree {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      margin: 0 0 28px;
+      color: var(--navy);
+    }
+    .tollfree span {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+    .tollfree strong {
+      font-size: clamp(34px, 4.2vw, 54px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .tollfree:hover strong { color: var(--gold-deep); }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -230,7 +252,7 @@
       position: absolute; inset: 0;
       width: 100%; height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center 30%;
       transition: transform 0.6s ease;
     }
     .hero-photo:hover img { transform: scale(1.06); }
@@ -296,17 +318,14 @@
     .partner {
       flex: none;
       width: 210px;
-      min-height: 112px;
+      min-height: 104px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 18px 16px 16px;
+      padding: 18px 20px;
       border: 1px solid var(--line);
       border-radius: 16px;
       background: #fff;
-      text-align: center;
       transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
     }
     .partner:hover {
@@ -314,18 +333,18 @@
       border-color: #e0c98a;
       box-shadow: 0 14px 28px rgba(16, 42, 84, 0.1);
     }
-    .partner-name {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--navy-deep);
-      line-height: 1;
+    .partner img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 158px;
+      max-height: 48px;
+      object-fit: contain;
     }
-    .partner-phone {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      color: var(--gold-deep);
+    .partner-mark {
+      width: 54px;
+      height: 54px;
+      display: block;
     }
     @keyframes partner-scroll {
       from { transform: translateX(0); }
@@ -578,6 +597,10 @@
     <section class="hero" id="top">
       <div class="hero-panel">
         <div class="hero-copy">
+          <a class="tollfree" href="tel:+14159252777">
+            <span>Toll free</span>
+            <strong>(415) 925-2777</strong>
+          </a>
           <p class="eyebrow"><b>18+ years</b> Serving HNI clients</p>
           <h1>Your future.<br><em>Well advised.</em></h1>
           <p class="lede">Expert financial guidance to help you grow, protect and achieve your long-term goals.</p>
@@ -592,7 +615,7 @@
           </ul>
         </div>
         <div class="hero-photo">
-          <img src="assets/hero-advisor.jpg" alt="Advisor in a navy blazer, seated by a bright office window with a city skyline behind her" width="768" height="1024">
+          <img src="assets/advisor.jpg" alt="Advisor in a navy suit, seated in a bright office with the city behind him" width="920" height="736">
           <div class="hero-float">
             <div>
               <strong>Plan · Invest · Prosper</strong>
@@ -615,56 +638,44 @@
       <div class="partner-viewport">
         <div class="partner-track">
           <div class="partner-set">
-            <a class="partner" href="tel:+18004354000">
-              <span class="partner-name">Schwab</span>
-              <span class="partner-phone">(800) 435-4000</span>
-            </a>
-            <a class="partner" href="tel:+18003433548">
-              <span class="partner-name">Fidelity</span>
-              <span class="partner-phone">(800) 343-3548</span>
-            </a>
-            <a class="partner" href="tel:+18776627447">
-              <span class="partner-name">Vanguard</span>
-              <span class="partner-phone">(877) 662-7447</span>
-            </a>
-            <a class="partner" href="tel:+16507617789">
-              <span class="partner-name">Robinhood</span>
-              <span class="partner-phone">(650) 761-7789</span>
-            </a>
-            <a class="partner" href="tel:+18003872331">
-              <span class="partner-name">E*TRADE</span>
-              <span class="partner-phone">(800) 387-2331</span>
-            </a>
-            <a class="partner" href="tel:+14159252777">
-              <span class="partner-name">Global</span>
-              <span class="partner-phone">(415) 925-2777</span>
-            </a>
+            <div class="partner">
+              <svg class="partner-mark" viewBox="0 0 64 64" role="img" aria-label="Globalvantedge"><use href="#logo-mark"/></svg>
+            </div>
+            <div class="partner">
+              <img src="assets/logos/schwab.svg" alt="Charles Schwab">
+            </div>
+            <div class="partner">
+              <img src="assets/logos/fidelity.svg" alt="Fidelity">
+            </div>
+            <div class="partner">
+              <img src="assets/logos/vanguard.svg" alt="Vanguard">
+            </div>
+            <div class="partner">
+              <img src="assets/logos/robinhood.svg" alt="Robinhood">
+            </div>
+            <div class="partner">
+              <img src="assets/logos/etrade.svg" alt="E*TRADE">
+            </div>
           </div>
           <div class="partner-set" aria-hidden="true">
-            <a class="partner" href="tel:+18004354000" tabindex="-1">
-              <span class="partner-name">Schwab</span>
-              <span class="partner-phone">(800) 435-4000</span>
-            </a>
-            <a class="partner" href="tel:+18003433548" tabindex="-1">
-              <span class="partner-name">Fidelity</span>
-              <span class="partner-phone">(800) 343-3548</span>
-            </a>
-            <a class="partner" href="tel:+18776627447" tabindex="-1">
-              <span class="partner-name">Vanguard</span>
-              <span class="partner-phone">(877) 662-7447</span>
-            </a>
-            <a class="partner" href="tel:+16507617789" tabindex="-1">
-              <span class="partner-name">Robinhood</span>
-              <span class="partner-phone">(650) 761-7789</span>
-            </a>
-            <a class="partner" href="tel:+18003872331" tabindex="-1">
-              <span class="partner-name">E*TRADE</span>
-              <span class="partner-phone">(800) 387-2331</span>
-            </a>
-            <a class="partner" href="tel:+14159252777" tabindex="-1">
-              <span class="partner-name">Global</span>
-              <span class="partner-phone">(415) 925-2777</span>
-            </a>
+            <div class="partner">
+              <svg class="partner-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"/></svg>
+            </div>
+            <div class="partner">
+              <img src="assets/logos/schwab.svg" alt="" aria-hidden="true">
+            </div>
+            <div class="partner">
+              <img src="assets/logos/fidelity.svg" alt="" aria-hidden="true">
+            </div>
+            <div class="partner">
+              <img src="assets/logos/vanguard.svg" alt="" aria-hidden="true">
+            </div>
+            <div class="partner">
+              <img src="assets/logos/robinhood.svg" alt="" aria-hidden="true">
+            </div>
+            <div class="partner">
+              <img src="assets/logos/etrade.svg" alt="" aria-hidden="true">
+            </div>
           </div>
         </div>
       </div>
